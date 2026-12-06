@@ -37,7 +37,7 @@ icons/          # 2x PNGs used by the signatures
 
 Each signature is a table with inline styles (the only thing Gmail and Outlook reliably honor).
 On copy, `icons/` paths are rewritten to absolute GitHub Pages URLs
-(`BASE` constant in `index.html`), since email clients need publicly hosted images.
+(`BASE` constant in `build.py`), since email clients need publicly hosted images.
 
 Edit `build.py` and run `python3 build.py` instead of editing `index.html` by hand.
 Columns are `<table align="left">` blocks, so on phones they stack instead of squeezing,
@@ -46,7 +46,7 @@ and labels use non-breaking spaces because Gmail mobile ignores `white-space:now
 ## Notes
 
 - Icons are served from GitHub Pages (Settings → Pages → `main` / root). If you rename the
-  repo or the user, update `BASE` in `index.html` and copy the signature again.
+  repo or the user, update `BASE` in `build.py`, rebuild and copy the signature again.
 - Outlook blocks images until the recipient allows them; until then the `alt` text is shown.
 - Outlook desktop renders gradients as solid blue.
 - To change an icon, replace the PNG keeping the same name; signatures already in use pick it up automatically.
