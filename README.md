@@ -29,6 +29,7 @@ HTML email signatures for Gmail and Outlook, with icons and clickable links.
 ## Structure
 
 ```
+build.py        # generates index.html (python3 build.py)
 index.html      # the 7 signatures + copy buttons
 signature.html  # text-only signature, no images
 icons/          # 2x PNGs used by the signatures
@@ -37,6 +38,10 @@ icons/          # 2x PNGs used by the signatures
 Each signature is a table with inline styles (the only thing Gmail and Outlook reliably honor).
 On copy, `icons/` paths are rewritten to absolute GitHub Pages URLs
 (`BASE` constant in `index.html`), since email clients need publicly hosted images.
+
+Edit `build.py` and run `python3 build.py` instead of editing `index.html` by hand.
+Columns are `<table align="left">` blocks, so on phones they stack instead of squeezing,
+and labels use non-breaking spaces because Gmail mobile ignores `white-space:nowrap`.
 
 ## Notes
 
