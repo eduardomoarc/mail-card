@@ -1,57 +1,57 @@
 # mail-card
 
-Firmas de correo HTML para Gmail y Outlook, con íconos y links clicables.
+HTML email signatures for Gmail and Outlook, with icons and clickable links.
 
-**Página:** https://eduardomoarc.github.io/mail-card/
+**Page:** https://eduardomoarc.github.io/mail-card/
 
-## Uso
+## Usage
 
-1. Abrí la página y elegí una opción (A–G).
-2. Pulsá **Copiar firma**.
-3. Pegá (Ctrl+V) en:
-   - **Gmail:** ⚙️ → Ver toda la configuración → General → Firma → Crear nueva.
-   - **Outlook web:** ⚙️ → Correo → Redactar y responder → Firma.
-   - **Outlook escritorio:** Archivo → Opciones → Correo → Firmas.
-4. Enviate un correo de prueba para verificar íconos y links.
+1. Open the page and pick an option (A–G).
+2. Click **Copiar firma** (copy signature).
+3. Paste (Ctrl+V) into:
+   - **Gmail:** ⚙️ → See all settings → General → Signature → Create new.
+   - **Outlook web:** ⚙️ → Mail → Compose and reply → Email signature.
+   - **Outlook desktop:** File → Options → Mail → Signatures.
+4. Send yourself a test email to check icons and links.
 
-## Opciones
+## Options
 
-| Opción | Estilo | Uso sugerido |
+| Option | Style | Suggested use |
 |---|---|---|
-| A | Clásica, centrada | Tarjeta de presentación |
-| B | Horizontal con barra degradada | Firma completa |
-| C | Oscura | Firma llamativa |
-| D | Compacta, solo texto en el stack | Respuestas en hilos |
-| E | Horizontal compacta | Firma completa, menos alto |
-| F | Como E, ubicación a la derecha | Firma completa, más baja |
-| G | Como F, con letra más grande | Firma principal |
+| A | Classic, centered | Business card |
+| B | Horizontal with gradient bar | Full signature |
+| C | Dark | Eye-catching signature |
+| D | Compact, text-only stack | Replies in threads |
+| E | Compact horizontal | Full signature, shorter |
+| F | Like E, location on the right | Full signature, shortest |
+| G | Like F, with larger text | Main signature |
 
-## Estructura
+## Structure
 
 ```
-index.html      # las 7 firmas + botones de copiar
-signature.html  # firma de solo texto, sin imágenes
-icons/          # PNG 2x usados por las firmas
+index.html      # the 7 signatures + copy buttons
+signature.html  # text-only signature, no images
+icons/          # 2x PNGs used by the signatures
 ```
 
-Cada firma es una tabla con estilos inline (lo único que Gmail y Outlook respetan).
-Al copiar, las rutas de `icons/` se reemplazan por URLs absolutas de GitHub Pages
-(constante `BASE` en `index.html`), porque los clientes de correo necesitan imágenes públicas.
+Each signature is a table with inline styles (the only thing Gmail and Outlook reliably honor).
+On copy, `icons/` paths are rewritten to absolute GitHub Pages URLs
+(`BASE` constant in `index.html`), since email clients need publicly hosted images.
 
-## Notas
+## Notes
 
-- Los íconos se sirven desde GitHub Pages (Settings → Pages → `main` / root). Si cambiás
-  el nombre del repo o del usuario, actualizá `BASE` en `index.html` y volvé a copiar la firma.
-- Outlook bloquea imágenes hasta que el destinatario las permite; mientras tanto se ve el texto `alt`.
-- En Outlook escritorio los degradados se ven como azul sólido.
-- Para cambiar un ícono, reemplazá el PNG con el mismo nombre; las firmas ya pegadas lo toman solas.
+- Icons are served from GitHub Pages (Settings → Pages → `main` / root). If you rename the
+  repo or the user, update `BASE` in `index.html` and copy the signature again.
+- Outlook blocks images until the recipient allows them; until then the `alt` text is shown.
+- Outlook desktop renders gradients as solid blue.
+- To change an icon, replace the PNG keeping the same name; signatures already in use pick it up automatically.
 
-## Créditos
+## Credits
 
-- Íconos de marca: [Simple Icons](https://simpleicons.org/) (CC0). Los logos son marcas de sus respectivos dueños.
-- Íconos de contacto y AI: [Lucide](https://lucide.dev/) (ISC).
-- Tux, por Larry Ewing (lewing@isc.tamu.edu), creado con The GIMP.
+- Brand icons: [Simple Icons](https://simpleicons.org/) (CC0). Logos are trademarks of their respective owners.
+- Contact and AI icons: [Lucide](https://lucide.dev/) (ISC).
+- Tux by Larry Ewing (lewing@isc.tamu.edu), created with The GIMP.
 
-## Licencia
+## License
 
-Código bajo [MIT](LICENSE). Los datos personales y los logos de terceros no están incluidos en la licencia.
+Code under [MIT](LICENSE). Personal data and third-party logos are not covered by the license.
