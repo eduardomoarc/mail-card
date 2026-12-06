@@ -40,8 +40,9 @@ On copy, `icons/` paths are rewritten to absolute GitHub Pages URLs
 (`BASE` constant in `build.py`), since email clients need publicly hosted images.
 
 Edit `build.py` and run `python3 build.py` instead of editing `index.html` by hand.
-Columns are `<table align="left">` blocks, so on phones they stack instead of squeezing,
-and labels use non-breaking spaces because Gmail mobile ignores `white-space:nowrap`.
+Labels use non-breaking spaces because Gmail mobile ignores `white-space:nowrap`.
+Horizontal options (B, E, F, G) stay side by side on phones (Gmail scales them down);
+A, C and D use `<table align="left">` blocks that stack on narrow screens.
 
 ## Notes
 

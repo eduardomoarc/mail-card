@@ -4,8 +4,8 @@
 # Email-client constraints this works around:
 # - Gmail/Outlook drop <style>, background on empty cells and (Gmail mobile) white-space:nowrap
 #   -> inline styles, PNG bars, &nbsp; / non-breaking hyphens inside labels.
-# - No media queries in pasted signatures -> columns are <table align="left"> blocks that
-#   sit side by side on wide screens and stack on phones (works in Outlook desktop too).
+# - Horizontal options (B, E, F, G) stay side by side on phones; Gmail mobile scales them
+#   down to fit. A, C and D use <table align="left"> blocks that stack on narrow screens.
 import pathlib
 
 OUT = pathlib.Path(__file__).with_name("index.html")
@@ -50,15 +50,15 @@ def link(item, color):
 
 
 def crow(items, variant="", px=16, size=14, color=TXT, gap=10, pad=4):
-    """One contact line. Several items float side by side and wrap on narrow screens."""
+    """One contact line: icon+text pairs separated by '|' (labels are non-breaking)."""
     sfx = f"-{variant}" if variant else ""
-    out = []
+    tds = []
     for k, it in enumerate(items):
-        last = k == len(items) - 1
-        cell = (f'<td style="padding-right:{gap - 2}px;vertical-align:middle;">{img(it[2] + sfx, px, it[3])}</td>'
-                f'<td style="{F}font-size:{size}px;line-height:{size + 4}px;color:{color};white-space:nowrap;vertical-align:middle;padding-right:{0 if last else gap * 2}px;">{link(it, color)}</td>')
-        out.append(f'<table {T} align="left"><tr>{cell}</tr></table>')
-    return f'<tr><td style="padding:{pad}px 0;">{"".join(out)}</td></tr>'
+        if k:
+            tds.append(f'<td style="padding:0 {gap}px;{F}font-size:{size}px;color:#cbd5e1;">|</td>')
+        tds.append(f'<td style="padding-right:{gap - 2}px;vertical-align:middle;">{img(it[2] + sfx, px, it[3])}</td>'
+                   f'<td style="{F}font-size:{size}px;line-height:{size + 4}px;color:{color};white-space:nowrap;vertical-align:middle;">{link(it, color)}</td>')
+    return f'<tr><td style="padding:{pad}px 0;"><table {T}><tr>{"".join(tds)}</tr></table></td></tr>'
 
 
 def rows(lines):
@@ -99,12 +99,11 @@ def left_block(name_px, title_px, role_px, loc_px, badge_px, badge_gap, loc=True
 
 
 def horiz(left, right, h, gap=20):
+    """Left block | gradient bar | contacts, always side by side (phones scale it down)."""
     bar = f'<img src="icons/bar-v.png" width="3" height="{h}" alt="" style="display:block;border:0;">'
-    right_col = (f'<table {T}><tr><td width="3" style="width:3px;font-size:0;line-height:0;vertical-align:middle;">{bar}</td>'
-                 f'<td style="padding:2px 0 2px {gap}px;vertical-align:middle;">{right}</td></tr></table>')
-    return (block(left, style=f"padding:2px {gap}px 10px 0;text-align:center;vertical-align:middle;", )
-            .replace('<td style="padding', '<td align="center" style="padding', 1)
-            + block(right_col, style="padding-bottom:4px;"))
+    return (f'<table {T}><tr><td align="center" style="padding:2px {gap}px 2px 0;vertical-align:middle;">{left}</td>'
+            f'<td width="3" style="width:3px;font-size:0;line-height:0;vertical-align:middle;">{bar}</td>'
+            f'<td style="padding:2px 0 2px {gap}px;vertical-align:middle;">{right}</td></tr></table>')
 
 
 # A — clásica
